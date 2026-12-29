@@ -25,17 +25,17 @@ Sleep 400ms
 Show
 
 Sleep 500ms
-Type "# 1. Add a single-port service"
+Type "# 1. Add a single-port app (Demos/Basic)"
 Enter
 Sleep 300ms
-Type `port-manager add -g infra -n postgres -p 5432 -P "Local PostgreSQL" -a /usr/local/var/postgres`
+Type `port-manager add Demos/Basic -p 8080 -P "Basic Web Service" -a ./Demos/Basic`
 Enter
 Sleep 1.8s
 
-Type "# 2. Add a multi-port app with a port range and named ports"
+Type "# 2. Add a multi-port app with a port range and named ports (Demos/Advanced)"
 Enter
 Sleep 300ms
-Type `port-manager add Linedance/20_APPS_Web -r 68000-68999 --ports "Backend=68100,Frontend=68000,Ollama=68434" -P "Linedance Web App" -a /Projects/Linedance/20_APPS_Web`
+Type `port-manager add Demos/Advanced -r 68000-68999 --ports "Backend=68100,Frontend=68000,Ollama=68434" -P "Full-Stack AI App" -a ./Demos/Advanced`
 Enter
 Sleep 2.2s
 

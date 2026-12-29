@@ -1,0 +1,13 @@
+{
+  "name": "demos-advanced-web",
+  "private": true,
+  "dependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "scripts": {
+    "dev": "vite --port 68000"
+  }
+}

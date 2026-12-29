@@ -1,8 +1,8 @@
 Output docs/assets/images/demo-multi-port.gif
 
 Set Shell "bash"
-Set FontSize 15
-Set Width 1200
+Set FontSize 14
+Set Width 1260
 Set Height 640
 Set Padding 20
 Set WindowBar Colorful
@@ -25,10 +25,10 @@ Sleep 400ms
 Show
 
 Sleep 500ms
-Type "# Register Linedance/20_APPS_Web with range 68000-68999"
+Type "# Register Demos/Advanced with range 68000-68999"
 Enter
 Sleep 300ms
-Type `port-manager add Linedance/20_APPS_Web --range 68000-68999 --ports "Backend=68100,Frontend=68000,Ollama=68434" --purpose "Linedance Web App" --path /Projects/Linedance/20_APPS_Web`
+Type `port-manager add Demos/Advanced --range 68000-68999 --ports "Backend=68100,Frontend=68000,Ollama=68434" --purpose "Full-Stack AI App" --path ./Demos/Advanced`
 Enter
 Sleep 2.2s
 
@@ -39,14 +39,14 @@ Sleep 300ms
 Type "# Add Redis, move Backend to 68105, and remove Ollama"
 Enter
 Sleep 300ms
-Type `port-manager update Linedance/20_APPS_Web --ports "Redis=68200:Cache,Backend=68105" --remove-port Ollama`
+Type `port-manager update Demos/Advanced --ports "Redis=68200:Cache,Backend=68105" --remove-port Ollama`
 Enter
 Sleep 2.4s
 
 Type "# Delete a single named port"
 Enter
 Sleep 300ms
-Type "port-manager delete Linedance/20_APPS_Web --port-name Redis"
+Type "port-manager delete Demos/Advanced --port-name Redis"
 Enter
 Sleep 1.8s
 

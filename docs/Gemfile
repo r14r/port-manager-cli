@@ -7,3 +7,6 @@ gem "faraday-retry", "~> 2.0"
 
 # Compatible with the Intel macOS 12 build environment.
 gem "sass-embedded", "= 1.75.0"
+
+# Ruby 4.1 removed Data_Wrap_Struct; eventmachine master uses TypedData and builds on Ruby 3.x & 4.1+.
+gem "eventmachine", github: "eventmachine/eventmachine"

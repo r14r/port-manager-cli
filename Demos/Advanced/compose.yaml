@@ -1,0 +1,13 @@
+services:
+  frontend:
+    image: node:22-alpine
+    ports:
+      - "68000:5173"
+  backend:
+    build: ./api
+    ports:
+      - "68100:8000"
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "68434:11434"
