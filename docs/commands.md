@@ -174,6 +174,52 @@ port-manager check 5432 --live
 
 Passing `--live` also performs a quick TCP probe against `127.0.0.1:<port>` to see if a local process is currently listening.
 
+## `scan`
+
+Scans the current directory (or `[dir]`) for applications and files containing port definitions, and cross-references every discovered port against `ports.yaml`.
+
+```bash
+port-manager scan [dir] [flags]
+```
+
+### Supported files & frameworks
+
+- **Environment files**: `.env`, `.env.*` (`*PORT*` variables, `APP_URL`, `OLLAMA_HOST`, `DATABASE_URL`, etc.)
+- **Docker**: `Dockerfile`, `Dockerfile.*`, `*.Dockerfile`, `docker-compose.yml/yaml`, `compose.yml/yaml`
+- **Frontend / Node.js**: `package.json`, `vite.config.*`, `vue.config.*`, `nuxt.config.*`, `next.config.*`, `angular.json`, `astro.config.*`, `svelte.config.*`, `webpack.config.*`
+- **Laravel / PHP**: `composer.json`, `artisan`, `config/*.php`, `.env`
+- **FastAPI / Python**: `pyproject.toml`, `requirements.txt`, `*.py` (`uvicorn.run`, Flask `app.run`, Django, Streamlit)
+- **Other apps**: Go (`ListenAndServe`), Spring Boot (`application.properties`/`.yml`), Nginx (`nginx.conf`), Caddy (`Caddyfile`), `Makefile`, `justfile`, `Procfile`, and `config.{yaml,yml,json,toml}`
+
+### Flags
+
+| Flag | Short | Default | Description |
+| --- | --- | --- | --- |
+| `--depth` | `-d` | `5` | Maximum directory recursion depth (`0` for unlimited). |
+| `--unregistered` | | `false` | Show only discovered ports not yet registered in `ports.yaml`. |
+| `--register` | | `false` | Register discovered ports into `ports.yaml`. |
+| `--group` | `-g` | | Group name when using `--register`. |
+| `--name` | `-n` | | Application name when using `--register` (defaults to folder name). |
+| `--purpose` | `-P` | | Purpose description when using `--register`. |
+| `--range` | `-r` | | Optional reserved port range when using `--register` (e.g. `68000-68999`). |
+| `--output` | `-o` | `table` | Output format: `table`, `yaml`, or `json`. |
+
+### Examples
+
+```bash
+# Scan the current folder
+port-manager scan
+
+# Scan another directory and show only unregistered ports
+port-manager scan /Projects/Linedance/20_APPS_Web --unregistered
+
+# Scan and register discovered ports directly into ports.yaml
+port-manager scan /Projects/Linedance/20_APPS_Web \
+  --register \
+  --group Linedance \
+  --range 68000-68999
+```
+
 ## `info`
 
 **Aliases**: `config`

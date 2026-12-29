@@ -135,6 +135,10 @@ port-manager check 5432 --live
 
 # Display resolved installation and ports.yaml paths
 port-manager info
+
+# Scan current folder (or a project path) for apps & port definitions
+port-manager scan
+port-manager scan /Projects/Linedance/20_APPS_Web --register --group Linedance --range 68000-68999
 ```
 
 ## Example `ports.yaml`

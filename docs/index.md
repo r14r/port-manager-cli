@@ -16,6 +16,7 @@ When running multiple local services, databases, frontends, APIs, and AI runtime
 - **Multi-port applications** — Reserve a contiguous `port_range` (for example `68000-68999`) and assign multiple named ports (such as `Frontend=68000`, `Backend=68100`, `Ollama=68434`) under a single application entry.
 - **Automatic conflict validation** — Prevents duplicate ports, overlapping ranges, and out-of-range named ports before writing to disk.
 - **Atomic YAML persistence** — Updates `ports.yaml` via temporary file + atomic rename so the registry is never partially written.
+- **Automatic project scanning** — Run `port-manager scan` to detect apps and ports across `.env`, `Dockerfile`, `docker-compose.yaml`/`compose.yaml`, Vue/Vite, Laravel, FastAPI, Go, Spring Boot, Nginx, and more.
 - **Flexible output & filtering** — Filter by group, name, port, application path, or free-text search; output as aligned tables (grouped or `--flat`), YAML, or JSON.
 
 ## Quick start

@@ -45,6 +45,7 @@ Override the registry path with --config / -c or the PORT_MANAGER_CONFIG env var
 		newDeleteCmd(opts),
 		newGetCmd(opts),
 		newCheckCmd(opts),
+		newScanCmd(opts),
 		newInfoCmd(opts),
 	)
 

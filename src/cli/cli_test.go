@@ -3,11 +3,13 @@ package cli
 import (
 	"bytes"
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/port-manager/port-manager-cli/src/model"
+	"github.com/port-manager/port-manager-cli/src/scanner"
 )
 
 func runCLI(t *testing.T, configPath string, args ...string) (string, string, error) {
@@ -129,5 +131,55 @@ func TestCLIFullWorkflow(t *testing.T) {
 	out, _, err = runCLI(t, cfg, "info")
 	if err != nil || !strings.Contains(out, cfg) {
 		t.Fatalf("info failed: out=%q err=%v", out, err)
+	}
+}
+
+func TestCLIScanAndRegister(t *testing.T) {
+	cfg := filepath.Join(t.TempDir(), "ports.yaml")
+	projDir := filepath.Join(t.TempDir(), "20_APPS_Web")
+	if err := os.MkdirAll(projDir, 0o755); err != nil {
+		t.Fatalf("mkdir: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(projDir, ".env"), []byte("FRONTEND_PORT=68000\nBACKEND_PORT=68100\nOLLAMA_PORT=68434\n"), 0o644); err != nil {
+		t.Fatalf("write .env: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(projDir, "docker-compose.yaml"), []byte("services:\n  backend:\n    ports:\n      - \"68100:8000\"\n"), 0o644); err != nil {
+		t.Fatalf("write compose: %v", err)
+	}
+
+	// Scan JSON output before registration
+	out, _, err := runCLI(t, cfg, "scan", projDir, "-o", "json")
+	if err != nil {
+		t.Fatalf("scan -o json failed: %v", err)
+	}
+	var scanRes scanner.Result
+	if err := json.Unmarshal([]byte(out), &scanRes); err != nil {
+		t.Fatalf("invalid scan json: %v\n%s", err, out)
+	}
+	if len(scanRes.Findings) < 3 {
+		t.Fatalf("expected >= 3 findings, got %+v", scanRes.Findings)
+	}
+	for _, f := range scanRes.Findings {
+		if f.Status != "free" {
+			t.Errorf("expected status free before registration, got %+v", f)
+		}
+	}
+
+	// Register discovered ports directly via scan --register
+	out, _, err = runCLI(t, cfg, "scan", projDir, "--register", "--group", "Linedance", "--range", "68000-68999")
+	if err != nil {
+		t.Fatalf("scan --register failed: %v", err)
+	}
+	if !strings.Contains(out, "Registered Linedance/20_APPS_Web") {
+		t.Fatalf("unexpected register output:\n%s", out)
+	}
+
+	// Re-scan with --unregistered should now show no unregistered ports
+	out, _, err = runCLI(t, cfg, "scan", projDir, "--unregistered")
+	if err != nil {
+		t.Fatalf("scan --unregistered failed: %v", err)
+	}
+	if !strings.Contains(out, "No port definitions found.") {
+		t.Fatalf("expected all ports to be registered now, got:\n%s", out)
 	}
 }
