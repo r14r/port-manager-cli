@@ -8,11 +8,11 @@ permalink: /installation/
 ## Prerequisites
 
 - **Go 1.24+** (to build from source)
-- **Make** (optional, for the provided `Makefile` install targets)
+- **just** or **Make** (optional, for the provided `justfile` / `Makefile` build, install, VHS demo, and Jekyll docs tasks)
 
 ## Global installation (`/usr/local`)
 
-By default, `make install` installs the binary and initializes the global registry under `/usr/local`:
+By default, `just install` (or `make install`) installs the binary and initializes the global registry under `/usr/local`:
 
 - **Binary**: `/usr/local/bin/port-manager`
 - **Registry**: `/usr/local/etc/port-manager/ports.yaml`
@@ -20,7 +20,8 @@ By default, `make install` installs the binary and initializes the global regist
 ```bash
 git clone https://github.com/r14r/port-manager-cli.git
 cd port-manager-cli
-sudo make install
+sudo just install
+# or: sudo make install
 ```
 
 If `/usr/local/etc/port-manager/ports.yaml` already exists, `make install` preserves your existing registry untouched.

@@ -5,7 +5,7 @@ ETCDIR   := $(PREFIX)/etc/$(APP_NAME)
 VERSION  := $(shell cat VERSION 2>/dev/null || echo "0.0.1")
 LDFLAGS  := -s -w -X main.version=$(VERSION)
 
-.PHONY: all build test vet install uninstall clean docs-build docs-serve
+.PHONY: all build test vet install uninstall clean demos docs-build docs-serve
 
 all: build
 
@@ -40,6 +40,10 @@ uninstall:
 
 clean:
 	rm -rf bin docs/_site docs/.jekyll-cache
+
+demos: build
+	@mkdir -p docs/assets/images
+	@for tape in demo/*.tape; do echo "Rendering $$tape..."; vhs "$$tape"; done
 
 docs-build:
 	cd docs && bundle exec jekyll build --strict_front_matter --destination _site

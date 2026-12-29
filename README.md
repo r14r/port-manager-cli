@@ -2,6 +2,8 @@
 
 A Go CLI tool to manage local port allocations across multiple single-port services and multi-port applications in a global YAML registry.
 
+![port-manager terminal demo](docs/assets/images/demo-overview.gif)
+
 ## Global Registry Resolution
 
 `port-manager` resolves `ports.yaml` relative to its installation folder:
@@ -17,19 +19,40 @@ You can override the registry location at any time via:
 
 ## Build & Install
 
+Using `just` (recommended — run `just --list` for all Go, VHS, and Jekyll recipes) or `make`:
+
 ```bash
 # Build ./bin/port-manager
-make build
+just build        # or: make build
 
 # Run unit & CLI tests
-make test
+just test         # or: make test
 
 # Install to /usr/local/bin/port-manager and initialize /usr/local/etc/port-manager/ports.yaml
-sudo make install
+sudo just install # or: sudo make install
 
 # Or install to a custom prefix (e.g. ~/.local)
-make install PREFIX="$HOME/.local"
+just install "$HOME/.local"
+
+# Regenerate VHS terminal animations & screenshots (demo/*.tape)
+just demos
+
+# Build or preview the Jekyll documentation site under docs/
+just docs-build
+just docs-serve
 ```
+
+## Screenshots & Terminal Demos
+
+### Grouped & Flat Port Listing
+![port-manager list screenshot](docs/assets/images/screenshot-list.png)
+
+### Multi-Port Application Management
+![port-manager multi-port demo](docs/assets/images/demo-multi-port.gif)
+
+### Automatic Project Scanning (`port-manager scan`)
+![port-manager scan demo](docs/assets/images/demo-scan.gif)
+![port-manager scan screenshot](docs/assets/images/screenshot-scan.png)
 
 ## Usage
 

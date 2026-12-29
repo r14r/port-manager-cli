@@ -5,6 +5,8 @@ permalink: /
 
 `port-manager` is a fast, self-contained Go CLI for tracking and managing local port allocations across multiple single-port services and multi-port applications in a shared YAML registry.
 
+![port-manager overview demo]({{ '/assets/images/demo-overview.gif' | relative_url }})
+
 ## Why port-manager
 
 When running multiple local services, databases, frontends, APIs, and AI runtimes side by side, keeping track of which application owns which port—or which port range is reserved—quickly becomes error-prone. `port-manager` provides a single, globally addressable registry (`ports.yaml`) with built-in conflict detection.
@@ -64,6 +66,8 @@ port-manager list
 # Expanded view (one row per port), sorted by port number
 port-manager list --flat --sort port
 ```
+
+![port-manager list screenshot]({{ '/assets/images/screenshot-list.png' | relative_url }})
 
 ## Documentation guide
 

@@ -178,6 +178,10 @@ Passing `--live` also performs a quick TCP probe against `127.0.0.1:<port>` to s
 
 Scans the current directory (or `[dir]`) for applications and files containing port definitions, and cross-references every discovered port against `ports.yaml`.
 
+![port-manager scan demo]({{ '/assets/images/demo-scan.gif' | relative_url }})
+
+![port-manager scan screenshot]({{ '/assets/images/screenshot-scan.png' | relative_url }})
+
 ```bash
 port-manager scan [dir] [flags]
 ```

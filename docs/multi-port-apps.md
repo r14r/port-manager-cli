@@ -5,6 +5,8 @@ permalink: /multi-port-apps/
 
 Modern local applications often require multiple ports at once—such as a frontend dev server, a backend API, a cache, and a local LLM runtime. `port-manager` models multi-port applications as first-class entries with an optional reserved **Port Range** and **Named Ports**.
 
+![port-manager multi-port demo]({{ '/assets/images/demo-multi-port.gif' | relative_url }})
+
 ## Example: `Linedance/20_APPS_Web`
 
 Suppose your application `Linedance/20_APPS_Web` reserves ports `68000-68999` and allocates:
@@ -64,6 +66,8 @@ Linedance  20_APPS_Web  Frontend   68000  68000-68999  Linedance Web App  /Proje
 Linedance  20_APPS_Web  Backend    68100  68000-68999  Linedance Web App  /Projects/Linedance/20_APPS_Web
 Linedance  20_APPS_Web  Ollama     68434  68000-68999  Linedance Web App  /Projects/Linedance/20_APPS_Web
 ```
+
+![port-manager multi-port screenshot]({{ '/assets/images/screenshot-multi-port.png' | relative_url }})
 
 ### Detailed inspection
 
