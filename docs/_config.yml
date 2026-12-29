@@ -1,0 +1,35 @@
+title: port-manager
+description: Go CLI for managing local port allocations and multi-port applications in a global YAML registry
+url: "https://r14r.github.io"
+baseurl: "/port-manager-cli"
+project:
+  name: port-manager
+  url: "https://r14r.github.io/port-manager-cli/"
+author:
+  name: r14r
+theme: minimal-mistakes-jekyll
+minimal_mistakes_skin: default
+locale: en
+markdown: kramdown
+permalink: pretty
+search: true
+plugins:
+  - jekyll-include-cache
+sass:
+  quiet_deps: true
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: single
+      toc: true
+      toc_label: "On this page"
+      toc_sticky: true
+      sidebar:
+        nav: docs
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - _site

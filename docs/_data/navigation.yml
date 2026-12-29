@@ -1,0 +1,22 @@
+main:
+  - title: Documentation
+    url: /
+  - title: Commands
+    url: /commands/
+  - title: GitHub
+    url: https://github.com/r14r/port-manager-cli
+docs:
+  - title: Getting started
+    children:
+      - title: Overview
+        url: /
+      - title: Installation
+        url: /installation/
+      - title: Configuration
+        url: /configuration/
+  - title: Usage
+    children:
+      - title: CLI Commands
+        url: /commands/
+      - title: Multi-Port Apps
+        url: /multi-port-apps/

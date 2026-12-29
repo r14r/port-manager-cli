@@ -1,0 +1,22 @@
+.antigravity/
+
+.envrc
+.set_env.sh
+.venv/
+
+/bin/
+*.test
+*.out
+
+# Jekyll build artifacts (source docs/ is tracked)
+_site/
+docs/_site/
+.jekyll-cache/
+docs/.jekyll-cache/
+.sass-cache/
+docs/.sass-cache/
+.bundle/
+docs/.bundle/
+vendor/
+docs/vendor/
+.release-*
