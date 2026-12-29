@@ -40,21 +40,21 @@ port-manager info
 
 ```bash
 port-manager add \
-  --group infra \
-  --name postgres \
-  --port 5432 \
-  --purpose "Local PostgreSQL database" \
-  --path /usr/local/var/postgres
+  --group Demos \
+  --name Basic \
+  --port 8080 \
+  --purpose "Basic Web Service" \
+  --path ./Demos/Basic
 ```
 
 ### 3. Register a multi-port application
 
 ```bash
-port-manager add Linedance/20_APPS_Web \
+port-manager add Demos/Advanced \
   --range 68000-68999 \
   --ports "Backend=68100,Frontend=68000,Ollama=68434" \
-  --purpose "Linedance Web Application" \
-  --path /Projects/Linedance/20_APPS_Web
+  --purpose "Full-Stack AI App" \
+  --path ./Demos/Advanced
 ```
 
 ### 4. Inspect your port registry

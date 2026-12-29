@@ -27,9 +27,9 @@ func newGetCmd(root *rootOptions) *cobra.Command {
 		Use:     "get [group/name]",
 		Aliases: []string{"show"},
 		Short:   "Show detailed information for a single port entry or application",
-		Example: `  port-manager get Linedance/20_APPS_Web
+		Example: `  port-manager get Demos/Advanced
   port-manager get --port 68100
-  port-manager get Linedance/20_APPS_Web -o yaml`,
+  port-manager get Demos/Advanced -o yaml`,
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 1 {

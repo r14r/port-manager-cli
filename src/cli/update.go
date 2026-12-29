@@ -39,13 +39,13 @@ Locate the entry via positional [group/name], --group/--name, or --by-port.`,
   port-manager update infra/postgres --port 5433 --purpose "Postgres 17"
 
   # Add or update named ports on a multi-port application
-  port-manager update Linedance/20_APPS_Web --ports "Redis=68200:Cache,Backend=68101"
+  port-manager update Demos/Advanced --ports "Redis=68200:Cache,Backend=68101"
 
   # Remove a named port from a multi-port application
-  port-manager update Linedance/20_APPS_Web --remove-port Ollama
+  port-manager update Demos/Advanced --remove-port Ollama
 
   # Update the reserved port range
-  port-manager update Linedance/20_APPS_Web --range 68000-69999
+  port-manager update Demos/Advanced --range 68000-69999
 
   # Update an entry looked up by its current port
   port-manager update --by-port 5432 --path /opt/homebrew/var/postgresql`,

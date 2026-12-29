@@ -138,3 +138,9 @@ ci: check build
 [group('ci')]
 clean: docs-clean
     rm -rf bin
+
+[group('demo')]
+demos-add:
+    @echo "port-manager add -g Demos1 -n Website -r 28000-28099 -m Backend=28010:API -m Frontend=28000:UI -m Ollama=28034:LLM"
+    @echo "port-manager add -g Demos1 -n Manager -r 28100-28199 -m Backend=28110:API -m Frontend=28100:UI"
+    @echo "port-manager add -g Demos2 -n Website -r 28300-28399 -m Backend=28310:API -m Frontend=28300:UI -m Ollama=28334:LLM"

@@ -48,13 +48,13 @@ is free or already registered. Pass --register to add discovered ports directly.
   port-manager scan
 
   # Scan a specific project folder
-  port-manager scan /Projects/Linedance/20_APPS_Web
+  port-manager scan ./Demos/Advanced
 
   # Show only unregistered ports as JSON
   port-manager scan --unregistered -o json
 
   # Scan and register discovered ports as a multi-port application
-  port-manager scan /Projects/Linedance/20_APPS_Web --register --group Linedance --name 20_APPS_Web --range 68000-68999`,
+  port-manager scan ./Demos/Advanced --register --group Demos --name Advanced --range 68000-68999`,
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			targetDir := "."

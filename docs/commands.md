@@ -32,7 +32,7 @@ port-manager list [flags]
 
 ```bash
 port-manager list
-port-manager list --group Linedance
+port-manager list --group Demos
 port-manager list --flat --sort port
 port-manager list -o json
 ```
@@ -45,7 +45,7 @@ Adds a new single-port definition or multi-port application to `ports.yaml`.
 port-manager add [group/name] [flags]
 ```
 
-The identifier can be supplied via `--group` and `--name`, or as a positional `group/name` shorthand (for example `Linedance/20_APPS_Web`).
+The identifier can be supplied via `--group` and `--name`, or as a positional `group/name` shorthand (for example `Demos/Advanced`).
 
 ### Flags
 
@@ -64,14 +64,14 @@ The identifier can be supplied via `--group` and `--name`, or as a positional `g
 
 ```bash
 # Single-port entry
-port-manager add -g infra -n postgres -p 5432 -P "Local Postgres" -a /usr/local/var/postgres
+port-manager add -g Demos -n Basic -p 8080 -P "Basic Web Service" -a ./Demos/Basic
 
 # Multi-port application
-port-manager add Linedance/20_APPS_Web \
+port-manager add Demos/Advanced \
   -r 68000-68999 \
   --ports "Backend=68100,Frontend=68000,Ollama=68434" \
-  -P "Linedance Web App" \
-  -a /Projects/Linedance/20_APPS_Web
+  -P "Full-Stack AI App" \
+  -a ./Demos/Advanced
 ```
 
 ## `update`
@@ -112,15 +112,15 @@ port-manager update [group/name] [flags]
 
 ```bash
 # Update single-port service
-port-manager update infra/postgres --port 5433 --purpose "Postgres 17"
+port-manager update Demos/Basic --port 8081 --purpose "Updated Web Service"
 
 # Add/update and remove named ports on a multi-port app
-port-manager update Linedance/20_APPS_Web \
+port-manager update Demos/Advanced \
   --ports "Redis=68200:Cache,Backend=68105" \
   --remove-port Ollama
 
 # Update by looking up an existing port
-port-manager update --by-port 5433 --path /opt/homebrew/var/postgresql
+port-manager update --by-port 8081 --path ./Demos/Basic
 ```
 
 ## `delete`
@@ -145,9 +145,9 @@ port-manager delete [group/name] [flags]
 ### Examples
 
 ```bash
-port-manager delete Linedance/20_APPS_Web --port-name Ollama
-port-manager delete Linedance/20_APPS_Web
-port-manager delete --port 5433
+port-manager delete Demos/Advanced --port-name Ollama
+port-manager delete Demos/Advanced
+port-manager delete --port 8081
 ```
 
 ## `get`
@@ -157,9 +157,9 @@ port-manager delete --port 5433
 Displays detailed information for a single entry.
 
 ```bash
-port-manager get Linedance/20_APPS_Web
+port-manager get Demos/Advanced
 port-manager get --port 68100
-port-manager get Linedance/20_APPS_Web -o yaml
+port-manager get Demos/Advanced -o yaml
 ```
 
 ## `check`
@@ -215,12 +215,12 @@ port-manager scan [dir] [flags]
 port-manager scan
 
 # Scan another directory and show only unregistered ports
-port-manager scan /Projects/Linedance/20_APPS_Web --unregistered
+port-manager scan ./Demos/Advanced --unregistered
 
 # Scan and register discovered ports directly into ports.yaml
-port-manager scan /Projects/Linedance/20_APPS_Web \
+port-manager scan ./Demos/Advanced \
   --register \
-  --group Linedance \
+  --group Demos \
   --range 68000-68999
 ```
 

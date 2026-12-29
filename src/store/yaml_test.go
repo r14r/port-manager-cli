@@ -35,10 +35,10 @@ func TestStoreCRUDAndMultiPort(t *testing.T) {
 
 	// Add multi-port app
 	_, err = s.Add(model.Entry{
-		Group:     "Linedance",
-		Name:      "20_APPS_Web",
-		Purpose:   "Linedance Web Platform",
-		AppPath:   "/Projects/Linedance/20_APPS_Web",
+		Group:     "Demos",
+		Name:      "Advanced",
+		Purpose:   "Full-Stack AI App",
+		AppPath:   "./Demos/Advanced",
 		PortRange: &model.PortRange{Start: 68000, End: 68999},
 		Ports: []model.NamedPort{
 			{Name: "Backend", Port: 68100},
@@ -55,7 +55,7 @@ func TestStoreCRUDAndMultiPort(t *testing.T) {
 		t.Fatal("expected duplicate port error")
 	}
 
-	// Port inside Linedance reserved range rejected
+	// Port inside Demos/Advanced reserved range rejected
 	if _, err := s.Add(model.Entry{Group: "other", Name: "inrange", Port: 68555}); err == nil {
 		t.Fatal("expected port-in-range conflict error")
 	}
@@ -65,17 +65,17 @@ func TestStoreCRUDAndMultiPort(t *testing.T) {
 	if err != nil || len(all) != 2 {
 		t.Fatalf("expected 2 entries, got %d (err=%v)", len(all), err)
 	}
-	byGroup, err := s.List(ListFilter{Group: "linedance"})
-	if err != nil || len(byGroup) != 1 || byGroup[0].Name != "20_APPS_Web" {
+	byGroup, err := s.List(ListFilter{Group: "demos"})
+	if err != nil || len(byGroup) != 1 || byGroup[0].Name != "Advanced" {
 		t.Fatalf("unexpected group filter result: %+v (err=%v)", byGroup, err)
 	}
 	byPort, err := s.List(ListFilter{Port: 68434})
-	if err != nil || len(byPort) != 1 || byPort[0].ID() != "Linedance/20_APPS_Web" {
+	if err != nil || len(byPort) != 1 || byPort[0].ID() != "Demos/Advanced" {
 		t.Fatalf("unexpected port filter result: %+v (err=%v)", byPort, err)
 	}
 
 	// Update multi-port app: add Redis, modify Backend, remove Ollama
-	updated, err := s.Update(Target{Name: "Linedance/20_APPS_Web"}, UpdatePatch{
+	updated, err := s.Update(Target{Name: "Demos/Advanced"}, UpdatePatch{
 		UpsertPorts: []model.NamedPort{
 			{Name: "Redis", Port: 68200, Purpose: "Cache"},
 			{Name: "Backend", Port: 68105},
@@ -94,7 +94,7 @@ func TestStoreCRUDAndMultiPort(t *testing.T) {
 	}
 
 	// Delete a single named port
-	afterPortDel, err := s.Delete(Target{Group: "Linedance", Name: "20_APPS_Web"}, "Redis")
+	afterPortDel, err := s.Delete(Target{Group: "Demos", Name: "Advanced"}, "Redis")
 	if err != nil {
 		t.Fatalf("Delete named port failed: %v", err)
 	}

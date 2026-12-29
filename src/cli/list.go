@@ -26,7 +26,7 @@ func newListCmd(root *rootOptions) *cobra.Command {
   port-manager list
 
   # Filter by group
-  port-manager list --group Linedance
+  port-manager list --group Demos
 
   # Expand multi-port apps into one row per port, sorted by port number
   port-manager list --flat --sort port

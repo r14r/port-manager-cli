@@ -46,15 +46,15 @@ The registry file uses schema version `1` and contains an `entries` list support
 ```yaml
 version: 1
 entries:
-  - group: infra
-    name: postgres
-    purpose: Local PostgreSQL database
-    port: 5432
-    app_path: /usr/local/var/postgres
+  - group: Demos
+    name: Basic
+    purpose: Basic Web Service
+    port: 8080
+    app_path: ./Demos/Basic
 
-  - group: Linedance
-    name: 20_APPS_Web
-    purpose: Linedance Web Application
+  - group: Demos
+    name: Advanced
+    purpose: Full-Stack AI App
     port_range: 68000-68999
     ports:
       - name: Frontend
@@ -66,7 +66,7 @@ entries:
       - name: Ollama
         port: 68434
         purpose: Local LLM
-    app_path: /Projects/Linedance/20_APPS_Web
+    app_path: ./Demos/Advanced
 ```
 
 ### Entry fields

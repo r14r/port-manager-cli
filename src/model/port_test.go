@@ -72,9 +72,9 @@ func TestParseNamedPorts(t *testing.T) {
 }
 
 func TestSplitGroupName(t *testing.T) {
-	g, n := SplitGroupName("", "Linedance/20_APPS_Web")
-	if g != "Linedance" || n != "20_APPS_Web" {
-		t.Fatalf("got (%q, %q), want (Linedance, 20_APPS_Web)", g, n)
+	g, n := SplitGroupName("", "Demos/Advanced")
+	if g != "Demos" || n != "Advanced" {
+		t.Fatalf("got (%q, %q), want (Demos, Advanced)", g, n)
 	}
 	g, n = SplitGroupName("infra", "postgres")
 	if g != "infra" || n != "postgres" {
@@ -88,10 +88,10 @@ func TestSplitGroupName(t *testing.T) {
 
 func TestEntryValidateAndConflicts(t *testing.T) {
 	app := Entry{
-		Group:     "Linedance",
-		Name:      "20_APPS_Web",
+		Group:     "Demos",
+		Name:      "Advanced",
 		Purpose:   "Web stack",
-		AppPath:   "/apps/linedance/web",
+		AppPath:   "./Demos/Advanced",
 		PortRange: &PortRange{Start: 68000, End: 68999},
 		Ports: []NamedPort{
 			{Name: "Frontend", Port: 68000},
@@ -132,8 +132,8 @@ func TestEntryValidateAndConflicts(t *testing.T) {
 
 func TestPortRangeYAMLRoundTrip(t *testing.T) {
 	in := Entry{
-		Group:     "Linedance",
-		Name:      "20_APPS_Web",
+		Group:     "Demos",
+		Name:      "Advanced",
 		PortRange: &PortRange{Start: 68000, End: 68999},
 	}
 	data, err := yaml.Marshal(in)

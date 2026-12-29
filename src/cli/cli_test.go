@@ -42,17 +42,17 @@ func TestCLIFullWorkflow(t *testing.T) {
 		t.Fatalf("unexpected add output:\n%s", out)
 	}
 
-	// 2. Add the multi-port Linedance/20_APPS_Web example
-	out, stderr, err := runCLI(t, cfg, "add", "Linedance/20_APPS_Web",
+	// 2. Add the multi-port Demos/Advanced example
+	out, stderr, err := runCLI(t, cfg, "add", "Demos/Advanced",
 		"--range", "68000-68999",
 		"--ports", "Backend = 68100, Frontend=68000, Ollama=68434",
-		"--purpose", "Linedance Web App",
-		"--path", "/Users/Shared/Linedance/20_APPS_Web",
+		"--purpose", "Full-Stack AI App",
+		"--path", "./Demos/Advanced",
 	)
 	if err != nil {
 		t.Fatalf("add multi-port app failed: %v (stderr: %s)", err, stderr)
 	}
-	if !strings.Contains(out, "Added Linedance/20_APPS_Web") || !strings.Contains(out, "68000-68999") {
+	if !strings.Contains(out, "Added Demos/Advanced") || !strings.Contains(out, "68000-68999") {
 		t.Fatalf("unexpected multi-port add output:\n%s", out)
 	}
 	if !strings.Contains(stderr, "exceeds standard TCP/UDP range") {
@@ -64,7 +64,7 @@ func TestCLIFullWorkflow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("list failed: %v", err)
 	}
-	for _, want := range []string{"infra", "postgres", "5432", "Linedance", "20_APPS_Web", "68000-68999", "Frontend=68000", "Backend=68100", "Ollama=68434"} {
+	for _, want := range []string{"infra", "postgres", "5432", "Demos", "Advanced", "68000-68999", "Frontend=68000", "Backend=68100", "Ollama=68434"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("list output missing %q:\n%s", want, out)
 		}
@@ -99,7 +99,7 @@ func TestCLIFullWorkflow(t *testing.T) {
 	}
 
 	// 5. Update multi-port app
-	out, _, err = runCLI(t, cfg, "update", "Linedance/20_APPS_Web",
+	out, _, err = runCLI(t, cfg, "update", "Demos/Advanced",
 		"--ports", "Redis=68200:Cache,Backend=68101",
 		"--remove-port", "Ollama",
 	)
@@ -112,12 +112,12 @@ func TestCLIFullWorkflow(t *testing.T) {
 
 	// 6. Get by port
 	out, _, err = runCLI(t, cfg, "get", "--port", "68200")
-	if err != nil || !strings.Contains(out, "Linedance/20_APPS_Web") {
+	if err != nil || !strings.Contains(out, "Demos/Advanced") {
 		t.Fatalf("get --port 68200 failed: out=%q err=%v", out, err)
 	}
 
 	// 7. Delete single named port, then delete full entry
-	out, _, err = runCLI(t, cfg, "delete", "Linedance/20_APPS_Web", "--port-name", "Redis")
+	out, _, err = runCLI(t, cfg, "delete", "Demos/Advanced", "--port-name", "Redis")
 	if err != nil || !strings.Contains(out, "Removed named port") {
 		t.Fatalf("delete --port-name failed: out=%q err=%v", out, err)
 	}
@@ -136,7 +136,7 @@ func TestCLIFullWorkflow(t *testing.T) {
 
 func TestCLIScanAndRegister(t *testing.T) {
 	cfg := filepath.Join(t.TempDir(), "ports.yaml")
-	projDir := filepath.Join(t.TempDir(), "20_APPS_Web")
+	projDir := filepath.Join(t.TempDir(), "Advanced")
 	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		t.Fatalf("mkdir: %v", err)
 	}
@@ -166,11 +166,11 @@ func TestCLIScanAndRegister(t *testing.T) {
 	}
 
 	// Register discovered ports directly via scan --register
-	out, _, err = runCLI(t, cfg, "scan", projDir, "--register", "--group", "Linedance", "--range", "68000-68999")
+	out, _, err = runCLI(t, cfg, "scan", projDir, "--register", "--group", "Demos", "--range", "68000-68999")
 	if err != nil {
 		t.Fatalf("scan --register failed: %v", err)
 	}
-	if !strings.Contains(out, "Registered Linedance/20_APPS_Web") {
+	if !strings.Contains(out, "Registered Demos/Advanced") {
 		t.Fatalf("unexpected register output:\n%s", out)
 	}
 

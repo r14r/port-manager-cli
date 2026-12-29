@@ -31,7 +31,7 @@ func newDeleteCmd(root *rootOptions) *cobra.Command {
   port-manager delete --port 5432
 
   # Delete only a single named port from a multi-port application
-  port-manager delete Linedance/20_APPS_Web --port-name Ollama`,
+  port-manager delete Demos/Advanced --port-name Ollama`,
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 1 {

@@ -27,19 +27,19 @@ func newAddCmd(root *rootOptions) *cobra.Command {
 		Long: `Add a single-port definition or a multi-port application to ports.yaml.
 
 The application identifier can be supplied via --group and --name, or using
-the shorthand positional argument "group/name" (e.g. Linedance/20_APPS_Web).`,
+the shorthand positional argument "group/name" (e.g. Demos/Advanced).`,
 		Example: `  # Add a single-port service
-  port-manager add -g infra -n postgres -p 5432 -P "Local PostgreSQL DB" -a /usr/local/var/postgres
+  port-manager add -g Demos -n Basic -p 8080 -P "Basic Web Service" -a ./Demos/Basic
 
   # Add a multi-port application with a port range and named ports
-  port-manager add Linedance/20_APPS_Web \
+  port-manager add Demos/Advanced \
     --range 68000-68999 \
     --ports "Backend=68100,Frontend=68000,Ollama=68434" \
-    --purpose "Linedance Web App" \
-    --path /Projects/Linedance/20_APPS_Web
+    --purpose "Full-Stack AI App" \
+    --path ./Demos/Advanced
 
   # Repeatable --ports with optional per-port purpose
-  port-manager add -g Linedance -n 20_APPS_Web -r 68000-68999 \
+  port-manager add -g Demos -n Advanced -r 68000-68999 \
     -m Backend=68100:API -m Frontend=68000:UI -m Ollama=68434:LLM`,
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
