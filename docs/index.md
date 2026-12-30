@@ -73,5 +73,6 @@ port-manager list --flat --sort port
 
 - [Installation]({{ '/installation/' | relative_url }}) — Build from source, install globally under `/usr/local`, or use a custom prefix.
 - [Configuration]({{ '/configuration/' | relative_url }}) — Path resolution rules, environment overrides, and the `ports.yaml` schema.
-- [CLI Commands]({{ '/commands/' | relative_url }}) — Complete reference for `list`, `add`, `update`, `delete`, `get`, `check`, and `info`.
+- [CLI Commands]({{ '/commands/' | relative_url }}) — Complete reference for `list`, `add`, `update`, `delete`, `get`, `check`, `scan`, and `info`.
 - [Multi-Port Apps]({{ '/multi-port-apps/' | relative_url }}) — Managing applications with reserved port ranges and named ports.
+- [Examples]({{ '/examples/' | relative_url }}) — End-to-end example adding two groups (`Demos1`, `Demos2`) with 3 multi-port websites.

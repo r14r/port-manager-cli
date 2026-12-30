@@ -54,6 +54,29 @@ just docs-serve
 ![port-manager scan demo](docs/assets/images/demo-scan.gif)
 ![port-manager scan screenshot](docs/assets/images/screenshot-scan.png)
 
+## Examples
+
+### Two Groups (`Demos1` & `Demos2`) with 3 Multi-Port Websites
+
+Add two groups containing 3 websites in total (also available via `just demos-add` and rendered with `just demo demos`):
+
+```bash
+# Group Demos1 — Website & Manager
+port-manager add -g Demos1 -n Website -r 28000-28099 -m Backend=28010:API -m Frontend=28000:UI -m Ollama=28034:LLM
+port-manager add -g Demos1 -n Manager -r 28100-28199 -m Backend=28110:API -m Frontend=28100:UI
+
+# Group Demos2 — Website
+port-manager add -g Demos2 -n Website -r 28300-28399 -m Backend=28310:API -m Frontend=28300:UI -m Ollama=28334:LLM
+
+# View grouped & flat tables
+port-manager list
+port-manager list --flat --sort port
+port-manager list --group Demos1
+```
+
+![port-manager multi-group examples demo](docs/assets/images/demo-demos.gif)
+![port-manager multi-group examples screenshot](docs/assets/images/screenshot-demos.png)
+
 ## Usage
 
 ### Add a single-port service

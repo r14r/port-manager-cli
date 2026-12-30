@@ -3,6 +3,8 @@ main:
     url: /
   - title: Commands
     url: /commands/
+  - title: Examples
+    url: /examples/
   - title: GitHub
     url: https://github.com/r14r/port-manager-cli
 docs:
@@ -20,3 +22,5 @@ docs:
         url: /commands/
       - title: Multi-Port Apps
         url: /multi-port-apps/
+      - title: Examples
+        url: /examples/
