@@ -17,26 +17,52 @@ import (
 
 func newGetCmd(root *rootOptions) *cobra.Command {
 	var (
-		group  string
-		name   string
-		port   int
-		output string
+		group    string
+		name     string
+		port     int
+		portName string
+		rawOnly  bool
+		output   string
 	)
 
 	cmd := &cobra.Command{
-		Use:     "get [group/name]",
+		Use:     "get [group/name] [port-name]",
 		Aliases: []string{"show"},
-		Short:   "Show detailed information for a single port entry or application",
-		Example: `  port-manager get Demos/Advanced
-  port-manager get --port 68100
-  port-manager get Demos/Advanced -o yaml`,
-		Args: cobra.MaximumNArgs(1),
+		Short:   "Show details or retrieve a specific port for an app",
+		Long: `Display detailed information for a single entry, retrieve a specific named port
+number directly, or export all ports of an app as KEY=VALUE environment lines.
+
+Pass a second positional argument [port-name] or --port-name to print just the
+numeric port (ideal for shell scripts, Docker Compose, and .env workflows).`,
+		Example: `  # Show full app details
+  port-manager get Demos1/Website
+
+  # Retrieve a single named port number directly
+  port-manager get Demos1/Website Backend
+  port-manager get -g Demos1 -n Website --port-name Frontend
+
+  # Retrieve a single-port service's port number
+  port-manager get Demos/Basic --raw
+
+  # Export all ports as environment variables (for Docker / .env)
+  port-manager get Demos1/Website -o env
+
+  # Look up by port number or output as YAML/JSON
+  port-manager get --port 28010
+  port-manager get Demos1/Website -o yaml`,
+		Args: cobra.MaximumNArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if len(args) == 1 {
+			if len(args) >= 1 {
 				if name != "" {
 					return errors.New("specify target either as positional argument or via --name, not both")
 				}
 				name = args[0]
+			}
+			if len(args) == 2 {
+				if portName != "" {
+					return errors.New("specify port name either as second positional argument or via --port-name, not both")
+				}
+				portName = args[1]
 			}
 			if name == "" && port == 0 {
 				return errors.New("specify target entry via [group/name], --name, or --port")
@@ -54,6 +80,23 @@ func newGetCmd(root *rootOptions) *cobra.Command {
 			if err != nil {
 				return err
 			}
+
+			if strings.TrimSpace(portName) != "" {
+				np, ok := findNamedPort(entry, portName)
+				if !ok {
+					return fmt.Errorf("named port %q not found on %s", portName, entry.ID())
+				}
+				return writeNamedPort(cmd.OutOrStdout(), np, output, rawOnly)
+			}
+
+			if rawOnly {
+				if entry.IsMultiPort() {
+					return fmt.Errorf("%s is a multi-port app; specify a port name (e.g. port-manager get %s Backend)", entry.ID(), entry.ID())
+				}
+				fmt.Fprintf(cmd.OutOrStdout(), "%d\n", entry.Port)
+				return nil
+			}
+
 			return writeSingleEntry(cmd.OutOrStdout(), entry, output)
 		},
 	}
@@ -61,9 +104,21 @@ func newGetCmd(root *rootOptions) *cobra.Command {
 	cmd.Flags().StringVarP(&group, "group", "g", "", "Entry group")
 	cmd.Flags().StringVarP(&name, "name", "n", "", "Entry name (or group/name)")
 	cmd.Flags().IntVarP(&port, "port", "p", 0, "Locate entry by port number")
-	cmd.Flags().StringVarP(&output, "output", "o", "table", "Output format: table, yaml, or json")
+	cmd.Flags().StringVarP(&portName, "port-name", "m", "", "Retrieve a specific named port from a multi-port app")
+	cmd.Flags().BoolVarP(&rawOnly, "raw", "q", false, "Print only the numeric port value")
+	cmd.Flags().StringVarP(&output, "output", "o", "table", "Output format: table, yaml, json, or env")
 
 	return cmd
+}
+
+func findNamedPort(entry model.Entry, portName string) (model.NamedPort, bool) {
+	q := strings.TrimSpace(portName)
+	for _, np := range entry.Ports {
+		if strings.EqualFold(np.Name, q) {
+			return np, true
+		}
+	}
+	return model.NamedPort{}, false
 }
 
 func newCheckCmd(root *rootOptions) *cobra.Command {

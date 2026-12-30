@@ -88,7 +88,62 @@ port-manager list --group Demos2
 port-manager get Demos1/Website
 ```
 
-## Step 4: Check port and range availability
+## Step 4: Retrieve a port for a specific app & port name
+
+You can query a single numeric port directly by specifying the app (`group/name` or `-g`/`-n`) and the named port (as a second positional argument or via `--port-name` / `-m`):
+
+```bash
+# Positional shorthand: prints just the port number
+port-manager get Demos1/Website Backend
+# 28010
+
+port-manager get Demos1/Website Frontend
+# 28000
+
+port-manager get Demos1/Website Ollama
+# 28034
+
+# Explicit flags (case-insensitive port name lookup)
+port-manager get -g Demos2 -n Website --port-name Backend
+# 28310
+
+# Single-port service: pass --raw (-q) to print only the number
+port-manager get Demos/Basic --raw
+# 8080
+```
+
+### Use in shell scripts or export as `.env` variables
+
+```bash
+# Capture a single port into a shell variable
+BACKEND_PORT=$(port-manager get Demos1/Website Backend)
+echo "API running on http://localhost:${BACKEND_PORT}"
+
+# Export all named ports of an app as KEY=VALUE lines
+port-manager get Demos1/Website -o env
+```
+
+```text
+FRONTEND_PORT=28000
+BACKEND_PORT=28010
+OLLAMA_PORT=28034
+```
+
+You can also format a single named port as `json`, `yaml`, or `env`:
+
+```bash
+port-manager get Demos1/Website Backend -o env
+# BACKEND_PORT=28010
+
+port-manager get Demos1/Website Backend -o json
+# {
+#   "name": "Backend",
+#   "port": 28010,
+#   "purpose": "API"
+# }
+```
+
+## Step 5: Check port and range availability
 
 ```bash
 # Already allocated named port -> reports Demos1/Website ("Backend")

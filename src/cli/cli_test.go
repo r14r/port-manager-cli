@@ -110,10 +110,26 @@ func TestCLIFullWorkflow(t *testing.T) {
 		t.Fatalf("unexpected update output:\n%s", out)
 	}
 
-	// 6. Get by port
+	// 6. Get by port, by named port, raw single port, and env format
 	out, _, err = runCLI(t, cfg, "get", "--port", "68200")
 	if err != nil || !strings.Contains(out, "Demos/Advanced") {
 		t.Fatalf("get --port 68200 failed: out=%q err=%v", out, err)
+	}
+	out, _, err = runCLI(t, cfg, "get", "Demos/Advanced", "Backend")
+	if err != nil || strings.TrimSpace(out) != "68101" {
+		t.Fatalf("get named port positional failed: out=%q err=%v", out, err)
+	}
+	out, _, err = runCLI(t, cfg, "get", "-g", "Demos", "-n", "Advanced", "--port-name", "redis")
+	if err != nil || strings.TrimSpace(out) != "68200" {
+		t.Fatalf("get --port-name failed: out=%q err=%v", out, err)
+	}
+	out, _, err = runCLI(t, cfg, "get", "infra/postgres", "--raw")
+	if err != nil || strings.TrimSpace(out) != "5432" {
+		t.Fatalf("get --raw single port failed: out=%q err=%v", out, err)
+	}
+	out, _, err = runCLI(t, cfg, "get", "Demos/Advanced", "-o", "env")
+	if err != nil || !strings.Contains(out, "FRONTEND_PORT=68000") || !strings.Contains(out, "BACKEND_PORT=68101") || !strings.Contains(out, "REDIS_PORT=68200") {
+		t.Fatalf("get -o env failed: out=%q err=%v", out, err)
 	}
 
 	// 7. Delete single named port, then delete full entry

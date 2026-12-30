@@ -154,12 +154,40 @@ port-manager delete --port 8081
 
 **Aliases**: `show`
 
-Displays detailed information for a single entry.
+Displays detailed information for a single entry, retrieves a specific named port number directly, or exports all ports as `.env` `KEY=VALUE` lines.
 
 ```bash
+port-manager get [group/name] [port-name] [flags]
+```
+
+### Flags
+
+| Flag | Short | Default | Description |
+| --- | --- | --- | --- |
+| `--group` | `-g` | | Entry group. |
+| `--name` | `-n` | | Entry name (or `group/name`). |
+| `--port` | `-p` | `0` | Locate entry by port number. |
+| `--port-name` | `-m` | | Retrieve a specific named port from a multi-port application. |
+| `--raw` | `-q` | `false` | Print only the numeric port value (for single-port or named-port lookups). |
+| `--output` | `-o` | `table` | Output format: `table`, `yaml`, `json`, or `env`. |
+
+### Examples
+
+```bash
+# Full entry details
 port-manager get Demos/Advanced
 port-manager get --port 68100
 port-manager get Demos/Advanced -o yaml
+
+# Retrieve just the port number for a named port (ideal for scripts & .env)
+port-manager get Demos/Advanced Backend
+port-manager get -g Demos -n Advanced --port-name Frontend
+
+# Retrieve the numeric port for a single-port service
+port-manager get Demos/Basic --raw
+
+# Export all ports as KEY=VALUE environment variables
+port-manager get Demos/Advanced -o env
 ```
 
 ## `check`

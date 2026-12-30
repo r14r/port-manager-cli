@@ -228,9 +228,66 @@ func writeSingleEntry(w io.Writer, e model.Entry, format string) error {
 		enc.SetIndent(2)
 		defer enc.Close()
 		return enc.Encode(e)
+	case "env", "dotenv":
+		if !e.IsMultiPort() {
+			fmt.Fprintf(w, "PORT=%d\n", e.Port)
+			return nil
+		}
+		for _, np := range e.Ports {
+			fmt.Fprintf(w, "%s=%d\n", toEnvPortKey(np.Name), np.Port)
+		}
+		return nil
 	default:
-		return fmt.Errorf("unsupported output format %q (expected table, yaml, or json)", format)
+		return fmt.Errorf("unsupported output format %q (expected table, yaml, json, or env)", format)
 	}
+}
+
+func writeNamedPort(w io.Writer, np model.NamedPort, format string, rawOnly bool) error {
+	if rawOnly {
+		fmt.Fprintf(w, "%d\n", np.Port)
+		return nil
+	}
+	switch strings.ToLower(strings.TrimSpace(format)) {
+	case "", "table", "raw", "value":
+		fmt.Fprintf(w, "%d\n", np.Port)
+		return nil
+	case "env", "dotenv":
+		fmt.Fprintf(w, "%s=%d\n", toEnvPortKey(np.Name), np.Port)
+		return nil
+	case "json":
+		enc := json.NewEncoder(w)
+		enc.SetIndent("", "  ")
+		return enc.Encode(np)
+	case "yaml", "yml":
+		enc := yaml.NewEncoder(w)
+		enc.SetIndent(2)
+		defer enc.Close()
+		return enc.Encode(np)
+	default:
+		return fmt.Errorf("unsupported output format %q (expected table, yaml, json, or env)", format)
+	}
+}
+
+func toEnvPortKey(name string) string {
+	var b strings.Builder
+	prevUnderscore := false
+	for _, r := range strings.ToUpper(strings.TrimSpace(name)) {
+		if (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+			prevUnderscore = false
+		} else if !prevUnderscore && b.Len() > 0 {
+			b.WriteByte('_')
+			prevUnderscore = true
+		}
+	}
+	key := strings.Trim(b.String(), "_")
+	if key == "" {
+		return "PORT"
+	}
+	if strings.HasSuffix(key, "_PORT") || key == "PORT" {
+		return key
+	}
+	return key + "_PORT"
 }
 
 func emptyDash(s string) string {
